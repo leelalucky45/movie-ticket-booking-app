@@ -64,8 +64,6 @@ import observability
 from bookings_service import execute_cancel_booking, execute_create_booking
 from pydantic import BaseModel, Field
 from models import (
-import utils.transport
-import utils.session
     AgentAction,
     Booking,
     BookingCreate,
