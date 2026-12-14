@@ -1,0 +1,29 @@
+# Normalise text files to LF in the repository
+* text=auto
+
+# Keep shell scripts LF so they run on Linux CI
+gradlew text eol=lf
+*.sh text eol=lf
+
+# Windows batch files keep CRLF on checkout
+*.bat text eol=crlf
+
+# Binary files: never touch line endings
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.jar binary
+*.apk binary
+*.aab binary
+*.keystore binary
+*.jks binary
+*.so binary
+*.docx binary
+*.skill binary
+*.zip binary
+*.pdf binary
