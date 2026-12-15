@@ -32,7 +32,7 @@ movie-ticket-booking-app/
 3. **Frontend** — see [FN/README.md](./FN/README.md):
    ```bash
    cd FN && npm install
-   cp .env.example .env   # VITE_API_URL=http://localhost:8000
+   cp .env.example .env   # API_URL=http://localhost:8000
    npm run dev
    ```
 
@@ -40,7 +40,7 @@ movie-ticket-booking-app/
 
 1. Push to GitHub.
 2. **Backend → Railway**: import repo, root dir `BN`, set `SUPABASE_URL`, `SUPABASE_KEY`, `ALLOWED_ORIGINS`.
-3. **Frontend → Vercel**: import repo, root dir `FN`, set `VITE_API_URL` to the Railway URL.
+3. **Frontend → Vercel**: import repo, root dir `FN`, set `API_URL` to the Railway URL.
 4. Add the Vercel URL to Railway's `ALLOWED_ORIGINS`.
 
 Full step-by-step instructions live in each folder's README.

@@ -7,12 +7,12 @@ React (Vite) single-page app. Flow: **Movies → Seat selection → Payment (dum
 ```bash
 cd FN
 npm install
-cp .env.example .env      # set VITE_API_URL to your backend URL
+cp .env.example .env      # set API_URL to your backend URL
 npm run dev
 ```
 
 Opens at http://localhost:5173. Make sure the backend (BN) is running and that
-`VITE_API_URL` points at it (default `http://localhost:8000`).
+`API_URL` points at it (default `http://localhost:8000`).
 
 ## Deploy to Vercel
 
@@ -21,7 +21,7 @@ Opens at http://localhost:5173. Make sure the backend (BN) is running and that
 3. Set the **Root Directory** to `FN`.
 4. Framework preset: **Vite** (auto-detected). Build command `npm run build`, output `dist`.
 5. Add environment variable:
-   - `VITE_API_URL` = your Railway backend URL, e.g. `https://your-api.up.railway.app`
+   - `API_URL` = your Railway backend URL, e.g. `https://your-api.up.railway.app`
 6. Deploy. After deploying, add the Vercel URL to the backend's `ALLOWED_ORIGINS`.
 
 `vercel.json` includes an SPA rewrite so client-side routes (`/admin`, `/payment`, …) work on refresh.

@@ -18,7 +18,7 @@ These patterns are used everywhere — new code MUST follow them.
 
 - **Stack:** FastAPI backend (`BN/`), Supabase/Postgres via `supabase-py`
   (service-role key, server-side), React + Vite frontend (`FN/`). The two halves
-  talk over HTTP only (`VITE_API_URL`).
+  talk over HTTP only (`API_URL`).
 - **LLM:** DeepSeek via the OpenAI-compatible SDK. Import the client with
   `from summariser import get_deepseek_client, DEEPSEEK_MODEL`. For streaming
   completions reuse `chat.stream_completion(messages, temperature, langfuse_prompt)`.
@@ -289,7 +289,7 @@ Only after §4 is solid:
 
 Backend: `SUPABASE_URL`, `SUPABASE_KEY`, `ALLOWED_ORIGINS`, `DEEPSEEK_API_KEY`
 (all chat/agent/summarise), `JINA_API_KEY` (RAG), optional `LANGFUSE_*`.
-Frontend: `VITE_API_URL` (+ optional `VITE_SUPABASE_*` for Google sign-in).
+Frontend: `API_URL` (+ optional `VITE_SUPABASE_*` for Google sign-in).
 No new env vars are required for Layer 3b.
 
 ---
