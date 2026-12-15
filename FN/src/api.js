@@ -1,6 +1,6 @@
 // Thin wrapper around the backend API.
-// The base URL comes from VITE_API_URL (set in .env / Vercel env vars).
-const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:8000").replace(
+// The base URL comes from API_URL (set in .env / Vercel env vars).
+const API_URL = (import.meta.env.API_URL || "http://localhost:8000").replace(
   /\/$/,
   ""
 );

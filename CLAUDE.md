@@ -9,7 +9,7 @@ Two independently-deployed apps in one repo:
 - `BN/` — FastAPI + Supabase (Postgres). Deploys to **Railway** (root dir `BN`).
 - `FN/` — React 18 + Vite + React Router. Deploys to **Vercel** (root dir `FN`).
 
-The two halves communicate over HTTP only — `VITE_API_URL` on the frontend points at the deployed backend, and the backend's `ALLOWED_ORIGINS` env var must include the frontend's origin or CORS will block requests. There is no shared package, no codegen step, and no monorepo tooling.
+The two halves communicate over HTTP only — `API_URL` on the frontend points at the deployed backend, and the backend's `ALLOWED_ORIGINS` env var must include the frontend's origin or CORS will block requests. There is no shared package, no codegen step, and no monorepo tooling.
 
 ## Commands
 
@@ -28,7 +28,7 @@ There is no test suite, no linter config, no formatter config. The Procfile / `r
 ```bash
 cd FN
 npm install
-cp .env.example .env                # VITE_API_URL=http://localhost:8000
+cp .env.example .env                # API_URL=http://localhost:8000
 npm run dev                         # http://localhost:5173
 npm run build                       # outputs to dist/
 npm run preview                     # serve dist/ locally
@@ -119,7 +119,7 @@ Backend (`BN/.env`, or Railway Variables):
 - `LANGFUSE_PUBLIC_KEY` / `LANGFUSE_SECRET_KEY` / `LANGFUSE_HOST` — optional. When set, all LLM calls are traced, prompts are fetched from Langfuse, and `/traces/{id}/score` accepts thumbs feedback. When unset, the app falls back to hardcoded prompts in `BN/observability.py` and tracing/scoring become no-ops.
 
 Frontend (`FN/.env`, or Vercel env vars):
-- `VITE_API_URL` — required, the backend's base URL.
+- `API_URL` — required, the backend's base URL.
 - `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` — optional; Google sign-in is hidden when unset.
 
 After deploying the frontend, **add the Vercel URL to Railway's `ALLOWED_ORIGINS`** or CORS will block real requests (you'll see them succeed only from `localhost`).

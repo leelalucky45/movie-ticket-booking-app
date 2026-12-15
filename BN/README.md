@@ -33,7 +33,7 @@ API runs at http://localhost:8000 — interactive docs at http://localhost:8000/
    - `SUPABASE_KEY`
    - `ALLOWED_ORIGINS` = your Vercel URL, e.g. `https://your-app.vercel.app`
 5. Railway auto-detects Python and starts it with the command in `railway.json` / `Procfile`. It injects `$PORT` automatically.
-6. Copy the generated public URL — you'll give it to the frontend as `VITE_API_URL`.
+6. Copy the generated public URL — you'll give it to the frontend as `API_URL`.
 
 ## Endpoints
 
